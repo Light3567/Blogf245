@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Chronicles: Our College Journey</title>
+
+<style>
+body { font-family: Arial, Helvetica, sans-serif; background: #f5f0e6; margin: 0; padding: 0; color: #3e2f2f; }
+header { background: #8b5e3c; color: #fffbe6; text-align: center; padding: 20px; }
+nav { background: #5c3a21; text-align: center; padding: 10px; }
+nav a { color: #fffbe6; margin: 0 15px; text-decoration: none; font-weight: bold; }
+main { max-width: 800px; margin: 20px auto; padding: 0 20px; }
+
+.about-section { background: #fdf0e3; border-left: 6px solid #d39b6b; padding: 25px 20px; border-radius: 5px; margin-bottom: 20px; }
+
+.blog-list { display:flex; flex-direction:column; gap:20px; }
+
+.blog-card {
+background:white;
+border-radius:8px;
+overflow:hidden;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+transition:0.2s;
+}
+.blog-card:hover { transform:scale(1.02); }
+
+.blog-card img { width:100%; height:200px; object-fit:cover; }
+
+.blog-card-content { padding:15px; }
+
+.btn-open {
+background:#8b5e3c;
+color:#fffbe6;
+border:none;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.modal {
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.5);
+overflow:auto;
+z-index:1000;
+}
+
+.modal-content {
+background:#fdf0e3;
+margin:50px auto;
+padding:20px;
+border-radius:10px;
+width:90%;
+max-width:700px;
+position:relative;
+}
+
+.closeBtn {
+position:absolute;
+top:10px;
+right:10px;
+background:#8b5e3c;
+color:white;
+border:none;
+padding:5px 10px;
+cursor:pointer;
+}
+
+.comment {
+border-bottom:1px solid #ddd;
+padding:5px 0;
+}
+
+input, textarea {
+width:100%;
+padding:10px;
+margin:5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Campus Chronicles: Our College Journey</h1>
+<p>A collaborative blog by Group 2</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#blogs">Articles</a>
+</nav>
+
+<main>
+
+<section class="about-section">
+<h2>About Group 2</h2>
+<p>We are college students sharing our journey and experiences.</p>
+</section>
+
+<section id="blogs">
+<h2>Our Articles</h2>
+
+<div class="blog-list">
+
+<!-- 1 -->
+<div class="blog-card">
+<img src="https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg">
+<div class="blog-card-content">
+<h3>Mastering Time Management in College</h3>
+<p>by Ybanez, Ianna Beth</p>
+<button class="btn-open" data-article="time">Read More</button>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="blog-card">
+<img src="https://images.pexels.com/photos/4145192/pexels-photo-4145192.jpeg">
+<div class="blog-card-content">
+<h3>Exploring Campus Clubs and Activities</h3>
+<p>by Gragasin, Jason Berg</p>
+<button class="btn-open" data-article="clubs">Read More</button>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="blog-card">
+<img src="https://images.pexels.com/photos/4145197/pexels-photo-4145197.jpeg">
+<div class="blog-card-content">
+<h3>Overcoming Challenges: From Stress to Success</h3>
+<p>by Pantollano, Kylie Irish</p>
+<button class="btn-open" data-article="challenge">Read More</button>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="blog-card">
+<img src="https://images.pexels.com/photos/4145236/pexels-photo-4145236.jpeg">
+<div class="blog-card-content">
+<h3>Finding Your Community and Passion in College</h3>
+<p>by Manalo, Monica</p>
+<button class="btn-open" data-article="community">Read More</button>
+</div>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+<div class="modal-content">
+<button class="closeBtn">Close</button>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<script>
+const articlesContent = {
+
+time: `
+<h1>Mastering Time Management in College</h1>
+<img src="https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg" style="width:100%;border-radius:10px;margin:10px 0;">
+<p>by Ybanez, Ianna Beth | Published: April 9, 2026</p>
+<p><b>Views:</b> 9,845</p>
+<p>Time management is one of the most important skills for college success...</p>
+<p>Using planners and scheduling tools helps keep track of assignments...</p>
+<p>Balancing study, work, and rest is essential...</p>
+
+<h2>Comments</h2>
+<div class="comment"><strong>Jane Doe:</strong> This article really helped me organize my week!</div>
+
+<h3>Leave a Comment</h3>
+<input id="name" placeholder="Your name">
+<textarea id="comment"></textarea>
+<button id="submitComment">Submit</button>
+`,
+
+clubs: `
+<h1>Exploring Campus Clubs and Activities</h1>
+<img src="https://images.pexels.com/photos/4145192/pexels-photo-4145192.jpeg" style="width:100%;border-radius:10px;margin:10px 0;">
+<p>by Gragasin, Jason Berg | Published: April 5, 2026</p>
+<p><b>Views:</b> 7,234</p>
+<p>Joining campus clubs is a great way to meet new people and discover new interests...</p>
+
+<h2>Comments</h2>
+<div class="comment"><strong>Anna Lee:</strong> Loved joining photography club!</div>
+
+<h3>Leave a Comment</h3>
+<input id="name" placeholder="Your name">
+<textarea id="comment"></textarea>
+<button id="submitComment">Submit</button>
+`,
+
+challenge: `
+<h1>Overcoming Challenges: From Stress to Success</h1>
+<img src="https://images.pexels.com/photos/4145197/pexels-photo-4145197.jpeg" style="width:100%;border-radius:10px;margin:10px 0;">
+<p>by Pantollano, Kylie Irish | Published: April 1, 2026</p>
+<p><b>Views:</b> 12,347</p>
+
+<p>College life is a thrilling adventure, but it comes with its fair share of challenges. From tight deadlines to unexpected obstacles, students often feel the pressure of balancing academic, social, and personal responsibilities. The key to thriving amidst stress is learning strategies that build resilience and foster growth.</p>
+
+<p>One of the first steps is acknowledging the challenges rather than ignoring them. Stress can be overwhelming, but identifying its source allows students to take actionable steps toward managing it. Keeping a planner or using digital tools to organize assignments and deadlines can reduce anxiety and create a sense of control.</p>
+
+<p>Time management is essential, but so is self-care. Adequate sleep, balanced meals, and regular exercise play a significant role in mental and physical well-being. Even a short walk or a few minutes of meditation can reset your focus and improve productivity.</p>
+
+<p>Another crucial aspect is seeking support. Talking to friends, professors, or counselors can provide perspective and encouragement. Collaboration and study groups can turn difficult tasks into achievable milestones.</p>
+
+<p>Failures are inevitable, but they’re opportunities to learn. Each setback teaches adaptability, perseverance, and problem-solving.</p>
+
+<p>Ultimately, overcoming challenges is a journey of growth that builds resilience for the future.</p>
+
+<h2>Comments</h2>
+<div class="comment"><strong>Alex Rivera:</strong> This helped me a lot during finals!</div>
+<div class="comment"><strong>Sophia Li:</strong> Very relatable!</div>
+
+<h3>Leave a Comment</h3>
+<input id="name" placeholder="Your name">
+<textarea id="comment"></textarea>
+<button id="submitComment">Submit</button>
+`,
+
+community: `
+<h1>Finding Your Community and Passion in College</h1>
+<img src="https://images.pexels.com/photos/4145236/pexels-photo-4145236.jpeg" style="width:100%;border-radius:10px;margin:10px 0;">
+<p>by Manalo, Monica | Published: March 28, 2026</p>
+<p><b>Views:</b> 10,512</p>
+
+<p>College is not just about academics; it’s about discovering your passions and finding your community. Whether through clubs, volunteer work, or campus events, engaging with others allows you to explore interests and develop a sense of belonging.</p>
+
+<p>Joining student organizations can be a transformative experience. From cultural clubs to sports teams, these groups provide opportunities to meet like-minded peers, gain leadership skills, and create memories beyond the classroom. Even attending a single event can open doors to lifelong friendships.</p>
+
+<p>Passion-driven activities enhance personal growth. Pursuing hobbies, research projects, or entrepreneurial ideas helps build confidence and a unique identity on campus. These experiences also improve time management, creativity, and problem-solving skills, which are invaluable in college and beyond.</p>
+
+<p>Peer support is essential. Surrounding yourself with individuals who share your values or goals fosters encouragement and motivation. Study groups, mentorship programs, and casual gatherings can strengthen your academic performance while nurturing social connections.</p>
+
+<p>Challenges may arise when balancing commitments, but they provide opportunities to learn prioritization and adaptability. Embracing new experiences, even outside your comfort zone, helps develop resilience and prepares you for diverse situations in life.</p>
+
+<p>Ultimately, finding your community and passion shapes your college experience into a fulfilling journey. By actively participating, connecting with others, and pursuing interests, you enrich your personal and academic growth while building friendships and memories that last a lifetime.</p>
+
+<h2>Comments</h2>
+<div class="comment"><strong>Lara Cruz:</strong> Study groups helped me a lot!</div>
+
+<h3>Leave a Comment</h3>
+<input id="name" placeholder="Your name">
+<textarea id="comment"></textarea>
+<button id="submitComment">Submit</button>
+`
+};
+
+const modal = document.getElementById("modal");
+const modalBody = document.getElementById("modalBody");
+
+document.querySelectorAll(".btn-open").forEach(btn=>{
+btn.addEventListener("click",()=>{
+const key = btn.dataset.article;
+modalBody.innerHTML = articlesContent[key];
+modal.style.display = "block";
+});
+});
+
+document.querySelector(".closeBtn").onclick = () => {
+modal.style.display = "none";
+}
+</script>
+
+</body>
+</html>
